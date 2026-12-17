@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Fog by Dawn</string>
+    <string name="tagline">Asymmetric 1v4 Pixel Survival Horror</string>
+    <string name="role_survivor">Survivor</string>
+    <string name="role_killer">Killer</string>
+    <string name="start_trial">Enter the Fog</string>
+    <string name="loadout_perks">Perks &amp; Bloodweb</string>
+    <string name="trial_codex">Trial Codex</string>
+</resources>

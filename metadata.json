@@ -1,0 +1,8 @@
+{
+  "name": "Remix Fog by Dawn",
+  "description": "Retro pixel-art 1v4 asymmetric survival horror game with generators, skill checks, perks, pallets, hooks, and playable Survivors and Killers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
