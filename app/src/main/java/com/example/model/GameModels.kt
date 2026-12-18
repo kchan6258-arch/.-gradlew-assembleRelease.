@@ -43,12 +43,14 @@ enum class SurvivorCharacter(
     val displayName: String,
     val subtitle: String,
     val jacketHex: Long,
-    val hairHex: Long
+    val hairHex: Long,
+    val isImmortal: Boolean = false
 ) {
     DWIGHT("Dwight", "Nervous Leader", 0xFFD9E0E8, 0xFF3E2B22),
     MEG("Meg", "Track Sprinter", 0xFFC73848, 0xFFA64B2A),
     CLAUDETTE("Claudette", "Field Botanist", 0xFF7D538C, 0xFF211A1E),
-    JAKE("Jake", "Forest Saboteur", 0xFF4A6B4E, 0xFF1D1B22)
+    JAKE("Jake", "Forest Saboteur", 0xFF4A6B4E, 0xFF1D1B22),
+    AKEYIRA("Akeyira", "16yo Immortal Girl", 0xFFE91E63, 0xFF1A1A1A, isImmortal = true)
 }
 
 enum class TrialMap(
@@ -180,7 +182,7 @@ data class GeneratorObj(
     val id: Int,
     var x: Float,
     var y: Float,
-    var progress: Float = 0f, // 0f..100f
+    var progress: Float = 0f,
     var isCompleted: Boolean = false,
     var isRegressing: Boolean = false,
     var activeWorkers: Int = 0,
@@ -346,7 +348,7 @@ data class TrialHudState(
     val endgameCollapseActive: Boolean = false,
     val endgameCollapseSeconds: Float = 120f,
     val hatchOpen: Boolean = false,
-    val terrorIntensity: Float = 0f, // 0f..1f
+    val terrorIntensity: Float = 0f,
     val spineChillLit: Boolean = false,
     val isCrouching: Boolean = false,
     val isExhausted: Boolean = false,
@@ -355,59 +357,3 @@ data class TrialHudState(
     val cloakProgress: Float = 0f,
     val trapsCarried: Int = 0,
     val hatchetsCarried: Int = 0,
-    val playerHealth: HealthState = HealthState.HEALTHY,
-    val playerItem: SurvivorItem = SurvivorItem.NONE,
-    val playerItemCharges: Float = 0f,
-    val primaryPrompt: ContextPromptType = ContextPromptType.NONE,
-    val primaryPromptLabel: String = "",
-    val secondaryPrompt: ContextPromptType = ContextPromptType.NONE,
-    val secondaryPromptLabel: String = "",
-    val lockerPromptLabel: String = "",
-    val activeProgress: Float? = null,
-    val activeProgressLabel: String = "",
-    val skillCheck: SkillCheckState = SkillCheckState(),
-    val statusBanner: String? = null,
-    val survivors: List<SurvivorHudItem> = emptyList(),
-    val totalBloodpoints: Int = 0,
-    val trialEnded: Boolean = false,
-    val isPaused: Boolean = false
-)
-
-data class SurvivorHudItem(
-    val id: Int,
-    val name: String,
-    val isPlayer: Boolean,
-    val health: HealthState,
-    val hookStage: Int,
-    val hookProgress: Float,
-    val bleedoutProgress: Float
-)
-
-data class MatchSummary(
-    val role: Role,
-    val verdictTitle: String,
-    val verdictSubtitle: String,
-    val escapedCount: Int,
-    val sacrificedCount: Int,
-    val gensCompleted: Int,
-    val categoryScores: List<Pair<String, Int>>,
-    val totalBpEarned: Int,
-    val mapName: String
-)
-
-data class PlayerProfile(
-    val bloodpoints: Int = 15000,
-    val selectedRole: Role = Role.SURVIVOR,
-    val selectedSurvivor: SurvivorCharacter = SurvivorCharacter.DWIGHT,
-    val selectedKiller: KillerType = KillerType.TRAPPER,
-    val selectedMap: TrialMap = TrialMap.MACMILLAN,
-    val unlockedSurvivorPerks: Set<SurvivorPerk> = setOf(SurvivorPerk.SPRINT_BURST, SurvivorPerk.SELF_CARE),
-    val unlockedKillerPerks: Set<KillerPerk> = setOf(KillerPerk.BRUTAL_STRENGTH, KillerPerk.DISCORDANCE),
-    val equippedSurvivorPerks: List<SurvivorPerk> = listOf(SurvivorPerk.SPRINT_BURST, SurvivorPerk.SELF_CARE),
-    val equippedKillerPerks: List<KillerPerk> = listOf(KillerPerk.BRUTAL_STRENGTH, KillerPerk.DISCORDANCE),
-    val trialsPlayed: Int = 0,
-    val escapes: Int = 0,
-    val sacrifices: Int = 0,
-    val soundEnabled: Boolean = true,
-    val hapticsEnabled: Boolean = true
-)
