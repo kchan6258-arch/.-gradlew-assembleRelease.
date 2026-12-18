@@ -16,7 +16,7 @@ enum class KillerType(
     TRAPPER(
         displayName = "The Trapper",
         title = "Evan MacMillan",
-        moveSpeed = 166f,
+        moveSpeed = 115f,
         terrorRadius = 340f,
         powerName = "Bear Trap",
         powerSummary = "Place lethal steel traps in grass, loops, and windows to immobilize & injure fleeing Survivors."
@@ -24,7 +24,7 @@ enum class KillerType(
     WRAITH(
         displayName = "The Wraith",
         title = "Philip Ojomo",
-        moveSpeed = 166f,
+        moveSpeed = 115f,
         terrorRadius = 340f,
         powerName = "Wailing Bell",
         powerSummary = "Cloak into the spirit world for +28% speed and zero Terror Radius, then uncloak with a deadly ambush lunge."
@@ -32,10 +32,18 @@ enum class KillerType(
     HUNTRESS(
         displayName = "The Huntress",
         title = "Anna",
-        moveSpeed = 158f,
+        moveSpeed = 110f,
         terrorRadius = 260f,
         powerName = "Hunting Hatchets",
         powerSummary = "Hurl razor-sharp hatchets across pallets and windows (5 carried; reload at Lockers)."
+    ),
+    ZOAN(
+        displayName = "The Zoan",
+        title = "Zoan",
+        moveSpeed = 118f,
+        terrorRadius = 360f,
+        powerName = "Feral Beast Shift",
+        powerSummary = "Channel primal beast instincts to surge forward with ferocious instincts and heightened tracking."
     )
 }
 
@@ -349,11 +357,3 @@ data class TrialHudState(
     val endgameCollapseSeconds: Float = 120f,
     val hatchOpen: Boolean = false,
     val terrorIntensity: Float = 0f,
-    val spineChillLit: Boolean = false,
-    val isCrouching: Boolean = false,
-    val isExhausted: Boolean = false,
-    val exhaustionRemaining: Float = 0f,
-    val isCloaked: Boolean = false,
-    val cloakProgress: Float = 0f,
-    val trapsCarried: Int = 0,
-    val hatchetsCarried: Int = 0,
