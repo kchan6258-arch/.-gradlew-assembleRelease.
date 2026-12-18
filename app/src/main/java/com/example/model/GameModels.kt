@@ -42,8 +42,8 @@ enum class KillerType(
         title = "Zoan",
         moveSpeed = 118f,
         terrorRadius = 360f,
-        powerName = "Feral Beast Shift",
-        powerSummary = "Channel primal beast instincts to surge forward with ferocious instincts and heightened tracking."
+        powerName = "Feral Beast Surge",
+        powerSummary = "Channel primal beast instincts to burst forward with ferocious speed and heightened aura tracking."
     )
 }
 
@@ -355,5 +355,3 @@ data class TrialHudState(
     val exitGatesPowered: Boolean = false,
     val endgameCollapseActive: Boolean = false,
     val endgameCollapseSeconds: Float = 120f,
-    val hatchOpen: Boolean = false,
-    val terrorIntensity: Float = 0f,
